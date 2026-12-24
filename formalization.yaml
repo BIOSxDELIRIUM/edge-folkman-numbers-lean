@@ -17,7 +17,7 @@ project:
 sources:
   - title: "Four edge Folkman numbers (https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/folkman)"
     type: "original-proof"
-    relationship: "formalizes"
+    relationship: "other"
     note: "We found no earlier proof of the upper bounds. The lower bounds follow Lin (1972) and Nenov (1983)."
   - title: "On Ramsey numbers and K_r-coloring of graphs"
     authors: ["S. Lin"]
