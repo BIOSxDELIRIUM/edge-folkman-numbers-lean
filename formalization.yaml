@@ -29,7 +29,7 @@ sources:
     authors: ["N. D. Nenov"]
     id: "Serdica 9 (1983), 161-167"
     type: "article"
-    relationship: "independently-proves"
+    relationship: "background"
     note: "|V(G)| >= chi(G) + 4 if chi(G) >= cl(G) + 2. The paper itself was not seen; the short proof is ours."
   - title: "New upper bound for the edge Folkman number F_e(3,5;13)"
     authors: ["N. Kolev"]
