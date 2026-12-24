@@ -1,0 +1,38 @@
+# Edge Folkman numbers in Lean 4: F_e(3,5;13) = 18 and F_e(4,4;17) = 22
+
+G → (a,b) means that every colouring of the edges of G in red and blue contains a red K_a or a blue K_b. The edge Folkman number F_e(a,b;q) is the least number of vertices of a graph without K_q such that G → (a,b). Known before were the bounds 18 to 21 (S. Lin 1972, N. Kolev 2008) and 22 to 25 (N. D. Nenov, N. Kolev 2011). The upper bounds are attained by the joins K_8 + C_5 + C_5 and K_12 + C_5 + C_5. The mathematical account, the literature and an independent check in Python are in [records-and-proofs/folkman](https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/folkman).
+
+The proofs were found and formalised by Claude Opus 5.6 for the BIOS × Delirium Research Lab; Ernest Fadeev is responsible for this repository. No mathematician has refereed the result.
+
+Lean v4.36.0, Mathlib v4.36.0. No `sorry`, no new axioms, no `native_decide`.
+
+| theorem | file | statement |
+|---|---|---|
+| `Folkman.edgeFolkman_3_5_13` | Solution.lean | F_e(3,5;13) = 18 |
+| `Folkman.edgeFolkman_4_4_17` | Solution.lean | F_e(4,4;17) = 22 |
+| `Folkman.not_arrows_K7_Q` | Solution.lean | K_7 + Q does not arrow (3,5) |
+
+The definitions are in `Folkman/Defs.lean`; `Challenge.lean` repeats them next to the statements.
+
+    lake exe cache get
+    lake build                                  # about five minutes of processor time
+    lake env lean tools/Axioms.lean             # the axioms
+
+## How the proof is organised
+
+- `Check.lean`: a checker for refutations by unit propagation, and its correctness. A clause is a number, the kernel
+  computes with its fast operations on numbers. The clauses are the leaves of a fixed tree, so the steps are checked in
+  separate theorems of about 15,000 hints each.
+- `Normal.lean`: the conditions of a normalised colouring, and the proof that they give the clauses. Every clause has a name
+  ("this list of vertices is no red clique", ...); its literals are computed from the name.
+- `Load.lean`: two commands that read `Folkman/data/*.txt` and state the theorems `case_...`, one for every choice of the
+  class sizes: there is no good colouring in normal form. The files are not trusted.
+- `Ramsey.lean`: R(3,4) ≤ 9 and Lemma 1, every vertex of K_m sends one colour to some pentagon.
+- `Exists.lean`: every good colouring has a normal form (turn the pentagons, sort the vertices of K_m).
+- `Lower.lean`: Lin's bound for the chromatic number and Nenov's inequality |V| ≥ χ + 4.
+- `Upper.lean`, `Main.lean`, `Control.lean`: the assembly.
+
+The data files are made by `tools/export.py` from the refutations of `tools/verify.py --write`:
+
+    python3 tools/export.py 3 5 2 K8_2C5-3_5.json.xz  Folkman/data/K8  2
+    python3 tools/export.py 4 4 2 K12_2C5-4_4.json.xz Folkman/data/K12 8
