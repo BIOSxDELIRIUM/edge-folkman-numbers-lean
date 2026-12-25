@@ -32,20 +32,20 @@ sources:
     authors: ["S. Lin"]
     id: "J. Combin. Theory Ser. B 12 (1972), 82-92"
     type: "article"
-    relationship: "background"
-    note: "chi(G) >= R(a,b) if G -> (a,b), and the lower bound F_e(a,b;R(a,b)-1) >= R(a,b) + 4, which gives F_e(3,5;13) >= 18 and F_e(4,4;17) >= 22. The paper itself was not seen; quoted from Nenov (2009), Remark 8.2, and from Kolev and Nenov."
+    relationship: "independently-proves"
+    note: "chi(G) >= R(a,b) if G -> (a,b), and the lower bound F_e(a,b;R(a,b)-1) >= R(a,b) + 4, which gives F_e(3,5;13) >= 18 and F_e(4,4;17) >= 22. Folkman/Lower.lean proves the first statement and these two bounds with proofs of our own. The paper itself was not seen; it is quoted from Nenov (2009), Remark 8.2, and from Kolev and Nenov."
   - title: "On the Zykov numbers and some of its applications to Ramsey theory"
     authors: ["N. D. Nenov"]
     id: "Serdica 9 (1983), 161-167"
     type: "article"
-    relationship: "background"
-    note: "|V(G)| >= chi(G) + 4 if chi(G) >= cl(G) + 2. The paper itself was not seen; the short proof is ours."
+    relationship: "independently-proves"
+    note: "|V(G)| >= chi(G) + 4 if chi(G) >= cl(G) + 2. Folkman/Lower.lean proves this inequality with a short proof of our own. The paper itself was not seen; it is quoted from Kolev and Nenov."
   - title: "On the vertex Folkman numbers F_v(2,...,2;q)"
     authors: ["N. D. Nenov"]
     id: "arXiv:0903.3812"
     type: "article"
-    relationship: "background"
-    note: "Serdica Math. J. 35 (2009), 251-272. Theorem 8.1 states the lower bounds F_e(3,5;13) >= 18 and F_e(4,4;17) >= 22 (the case k = 1), and Remark 8.2 credits this case to Lin (1972)."
+    relationship: "independently-proves"
+    note: "Serdica Math. J. 35 (2009), 251-272. Theorem 8.1 states the lower bounds F_e(3,5;13) >= 18 and F_e(4,4;17) >= 22 (the case k = 1), and Remark 8.2 credits this case to Lin (1972). We prove these two bounds, not the general theorem."
   - title: "Bounds on some edge Folkman numbers"
     authors: ["N. R. Kolev"]
     id: "arXiv:1001.1905"
