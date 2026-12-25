@@ -7,7 +7,7 @@ project:
     G -> (a,b) means that every colouring of the edges of G in red and blue contains a red K_a or a blue K_b.
     The edge Folkman number F_e(a,b;q) is the least number of vertices of a graph without K_q such that G -> (a,b).
     We prove F_e(3,5;13) = 18, a value that C. A. Wood found in 2013 with a SAT solver, and F_e(4,4;17) = 22, for
-    which the bounds 22 to 25 were known. The upper bounds
+    which the bounds 22 (S. Lin 1972) and 25 (N. Kolev 2011) were known. The upper bounds
     are attained by the joins K_8 + C_5 + C_5 and K_12 + C_5 + C_5. We also show that K_7 + Q does not arrow (3,5),
     where Q is the complement of the circulant graph on 13 vertices with distances 1 and 5, which answers a question
     of N. D. Nenov (2010).
@@ -18,10 +18,10 @@ project:
 sources:
   - title: "Four edge Folkman numbers"
     authors: ["Ernest Fadeev"]
-    id: "https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/9c33327624b26f19f0b8559d6c915f240274c90c/folkman"
+    id: "https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/7cae11a6589a104c8b33a3ff0e2d9d9b66291839/folkman"
     type: "web-page"
     relationship: "formalizes"
-    note: "This page gives the proof that the project formalises: a short lemma and refutations found by a SAT solver. It was published on 25 December 2026 by the same laboratory, and this Lean project was written afterwards on the same day. We found no earlier proof of F_e(4,4;17) <= 22 and no earlier colouring of K_7 + Q; both were first presented there. F_e(3,5;13) <= 18 was known, see the next source. The lower bounds follow Lin (1972) and Nenov (1983)."
+    note: "This page gives the proof that the project formalises: a short lemma and refutations found by a SAT solver. The proofs formalised here appeared on that page on 25 December 2026; the same laboratory wrote the page and, afterwards on the same day, this Lean project. We leave priority open. On 24 and 25 December 2026 we looked for an earlier proof of F_e(4,4;17) <= 22 and an earlier colouring of K_7 + Q in zbMATH Open (its 94 records on Folkman numbers), arXiv, Zenodo, Crossref, DataCite, Hexagon, the code search of GitHub and the papers listed here, and found none. The same search had at first missed the report of C. A. Wood, the next source, which proves F_e(3,5;13) <= 18. The lower bounds follow Lin (1972) and Nenov (1983)."
   - title: "Ramsey Arrowing with k-SAT Solvers"
     authors: ["Christopher A. Wood"]
     id: "https://github.com/chris-wood/RamseyTheory/blob/c18ccb8a2ff95e4ac604ba36295d53b5ed6e23c1/doc/sat_evaluation/SATreport.tex"
@@ -33,13 +33,25 @@ sources:
     id: "J. Combin. Theory Ser. B 12 (1972), 82-92"
     type: "article"
     relationship: "background"
-    note: "chi(G) >= R(a,b) if G -> (a,b). The paper itself was not seen; quoted from Kolev and Nenov."
+    note: "chi(G) >= R(a,b) if G -> (a,b), and the lower bound F_e(a,b;R(a,b)-1) >= R(a,b) + 4, which gives F_e(3,5;13) >= 18 and F_e(4,4;17) >= 22. The paper itself was not seen; quoted from Nenov (2009), Remark 8.2, and from Kolev and Nenov."
   - title: "On the Zykov numbers and some of its applications to Ramsey theory"
     authors: ["N. D. Nenov"]
     id: "Serdica 9 (1983), 161-167"
     type: "article"
     relationship: "background"
     note: "|V(G)| >= chi(G) + 4 if chi(G) >= cl(G) + 2. The paper itself was not seen; the short proof is ours."
+  - title: "On the vertex Folkman numbers F_v(2,...,2;q)"
+    authors: ["N. D. Nenov"]
+    id: "arXiv:0903.3812"
+    type: "article"
+    relationship: "background"
+    note: "Serdica Math. J. 35 (2009), 251-272. Theorem 8.1 states the lower bounds F_e(3,5;13) >= 18 and F_e(4,4;17) >= 22 (the case k = 1), and Remark 8.2 credits this case to Lin (1972)."
+  - title: "Bounds on some edge Folkman numbers"
+    authors: ["N. R. Kolev"]
+    id: "arXiv:1001.1905"
+    type: "article"
+    relationship: "background"
+    note: "Theorem 2 is the upper bound F_e(4,4;17) <= 25 that was known before, by the graph K_12 + Q."
   - title: "New upper bound for the edge Folkman number F_e(3,5;13)"
     authors: ["N. Kolev"]
     id: "arXiv:0806.1403"

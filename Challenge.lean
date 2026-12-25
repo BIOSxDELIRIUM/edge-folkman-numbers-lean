@@ -11,7 +11,8 @@ public import Mathlib.Order.Lattice.Nat
 blue `K_b`. The edge Folkman number `F_e(a, b; q)` is the least number of vertices of a graph
 without `K_q` such that `G → (a, b)`. The upper bounds are attained by `K_8 + C_5 + C_5` and
 `K_12 + C_5 + C_5`, where `+` is the join of graphs. C. A. Wood found the first
-value in 2013 with a SAT solver; for the second the bounds 22 to 25 were known.
+value in 2013 with a SAT solver; for the second the bounds 22 (S. Lin 1972) and 25 (N. Kolev
+2011) were known.
 -/
 
 @[expose] public section
