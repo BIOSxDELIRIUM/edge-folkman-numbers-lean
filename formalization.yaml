@@ -15,10 +15,12 @@ project:
   license: "MIT"
 
 sources:
-  - title: "Four edge Folkman numbers (https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/folkman)"
-    type: "original-proof"
-    relationship: "other"
-    note: "We found no earlier proof of the upper bounds. The lower bounds follow Lin (1972) and Nenov (1983)."
+  - title: "Four edge Folkman numbers"
+    authors: ["Ernest Fadeev"]
+    id: "https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/6703a43/folkman"
+    type: "web-page"
+    relationship: "formalizes"
+    note: "The two upper bounds and the colouring of K_7 + Q were first presented on this page, on 25 December 2026, with a proof by a short lemma and refutations found by a SAT solver; this Lean project was written afterwards on the same day by the same laboratory and follows that proof. We found no earlier proof of the upper bounds. The lower bounds follow Lin (1972) and Nenov (1983)."
   - title: "On Ramsey numbers and K_r-coloring of graphs"
     authors: ["S. Lin"]
     id: "J. Combin. Theory Ser. B 12 (1972), 82-92"
